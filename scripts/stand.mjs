@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { RAIZ, COL, LOGO, GRECA_URI, FUENTES_CSS, h1, h2, p, nota, lista, pasos, tabla, imagenURI, abrirNavegador, cerrarNavegador, generarPDF } from './doc/kit.mjs';
-import { AUTORES, SITIO, REF } from './doc/datos.mjs';
+import { AUTORES, SITIO, REF, VIDEO_YT } from './doc/datos.mjs';
 
 const SALIDA = path.join(RAIZ, 'entregables', 'stand');
 fs.mkdirSync(SALIDA, { recursive: true });
@@ -72,7 +72,7 @@ body{font-family:"Hanken Grotesk",sans-serif;color:${COL.tinta};-webkit-print-co
 .qr svg{width:100%;height:100%;display:block}
 .corte{outline:.2mm dashed #B9A3A0;outline-offset:0}
 </style><script src="${QR_JS}"></script></head><body>${cuerpo}
-<script>document.querySelectorAll('.qr').forEach(e=>{const q=qrcode(0,'M');q.addData(${JSON.stringify(SITIO)});q.make();e.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});});</script></body></html>`;
+<script>document.querySelectorAll('.qr').forEach(e=>{const q=qrcode(0,'M');q.addData(e.dataset.url||${JSON.stringify(SITIO)});q.make();e.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});});</script></body></html>`;
 const marca = (px, color = COL.rojo) => `<div style="display:flex;align-items:center;gap:${px * 0.28}px">${LOGO(px)}<span class="d" style="font-size:${px * 0.92}px;color:${color}">COATL</span></div>`;
 // Ejemplo real del motor (escenario de referencia): estimación, no promesa.
 const ejemplo = (f, pad) => `<div style="background:${COL.granate};color:${COL.hueso};border-radius:${pad}mm;padding:${pad}mm ${pad * 1.4}mm">
@@ -91,7 +91,8 @@ const IMPRIMIBLES = [
       <div style="margin-top:12mm">${ejemplo(26, 6)}</div>
       <div style="display:flex;gap:10mm;align-items:center;margin-top:10mm;background:#fff;border:1mm solid ${COL.rojo};border-radius:6mm;padding:8mm">
         <div class="qr" style="width:62mm;height:62mm;flex:none"></div>
-        <div><p class="d" style="font-size:26pt;color:${COL.rojo};margin:0">Pruébalo en tu teléfono</p><p style="font-size:14pt;margin:4mm 0 0">Escanea el código y simula tu propio negocio.</p><p class="m" style="font-size:9pt;margin:5mm 0 0;color:${COL.granate}">${SITIO.replace('https://', '')}</p></div></div>
+        <div><p class="d" style="font-size:26pt;color:${COL.rojo};margin:0">Pruébalo en tu teléfono</p><p style="font-size:14pt;margin:4mm 0 0">Escanea el código y simula tu propio negocio.</p><p class="m" style="font-size:9pt;margin:5mm 0 0;color:${COL.granate}">${SITIO.replace('https://', '')}</p></div>
+        <div style="margin-left:auto;text-align:center;flex:none"><div class="qr" data-url="${VIDEO_YT}" style="width:38mm;height:38mm"></div><p class="d" style="font-size:13pt;color:${COL.rojo};margin:3mm 0 0">Mira el video</p><p class="m" style="font-size:7pt;margin:1mm 0 0;color:${COL.granate}"><span style="text-transform:none;letter-spacing:.04em">${VIDEO_YT.replace('https://', '')}</span></p></div></div>
     </div>
     <div style="position:absolute;left:18mm;right:18mm;bottom:22mm;font-size:11pt;color:${COL.gris}">Feria Profesiográfica 2026 · Probabilidad y Estadística · UVM<br>${AUTORES.join(' · ')}</div>
     <div class="greca" style="position:absolute;left:0;right:0;bottom:0;height:16mm;transform:scaleY(-1)"></div></div>` },
@@ -100,11 +101,12 @@ const IMPRIMIBLES = [
     <div class="greca" style="height:12mm"></div><div style="padding:14mm 20mm 0;display:flex;flex-direction:column;align-items:center">${marca(54)}
     <p class="d" style="font-size:34pt;color:${COL.tinta};margin:12mm 0 0">Simula tu negocio</p><p style="font-size:15pt;margin:4mm 0 0">Escanea con la cámara de tu teléfono</p>
     <div class="qr" style="width:120mm;height:120mm;margin-top:12mm"></div>
-    <p class="m" style="font-size:11pt;color:${COL.granate};margin-top:9mm">${SITIO.replace('https://', '')}</p></div>
+    <p class="m" style="font-size:11pt;color:${COL.granate};margin-top:9mm">${SITIO.replace('https://', '')}</p>
+    <div style="display:flex;gap:6mm;align-items:center;margin-top:8mm;text-align:left"><div class="qr" data-url="${VIDEO_YT}" style="width:30mm;height:30mm;flex:none"></div><p style="font-size:12pt;margin:0"><b>¿Prefieres verlo primero?</b><br>Mira el video de 5 minutos.<br><span class="m" style="font-size:8pt;color:${COL.granate}"><span style="text-transform:none;letter-spacing:.04em">${VIDEO_YT.replace('https://', '')}</span></span></p></div></div>
     <div class="greca" style="position:absolute;left:0;right:0;bottom:0;height:12mm;transform:scaleY(-1)"></div></div>` },
   { arch: 'tarjetas.pdf', nombre: 'Tarjetas ¼ de carta (4 por hoja)', ancho: 216, alto: 279, html: () => `<div class="hoja" style="display:grid;grid-template-columns:108mm 108mm;grid-template-rows:139.5mm 139.5mm">${Array(4).fill(`<div class="corte" style="position:relative;background:${COL.hueso};padding:9mm 9mm 0">
     ${marca(34)}<p class="d" style="font-size:21pt;margin:8mm 0 0">¿Tu negocio seguiría abierto en 3 años?</p><p style="font-size:10pt;line-height:1.4;margin:4mm 0 0">Probabilidad de supervivencia y rentabilidad para 35 giros en Coacalco.</p>
-    <div style="display:flex;gap:5mm;align-items:center;margin-top:9mm"><div class="qr" style="width:46mm;height:46mm;flex:none"></div><p style="font-size:10pt;margin:0">Escanéalo y pruébalo.<br><span class="m" style="font-size:6.5pt;color:${COL.granate}">${SITIO.replace('https://', '')}</span></p></div>
+    <div style="display:flex;gap:5mm;align-items:center;margin-top:9mm"><div class="qr" style="width:46mm;height:46mm;flex:none"></div><p style="font-size:10pt;margin:0">Escanéalo y pruébalo.<br><span class="m" style="font-size:6.5pt;color:${COL.granate}">${SITIO.replace('https://', '')}</span><br><span style="font-size:8pt">Video: <span class="m" style="font-size:6.5pt;color:${COL.granate}"><span style="text-transform:none;letter-spacing:.04em">${VIDEO_YT.replace('https://', '')}</span></span></span></p></div>
     <div class="greca" style="position:absolute;left:0;right:0;bottom:0;height:7mm;transform:scaleY(-1)"></div></div>`).join('')}</div>` },
   { arch: 'gafetes.pdf', nombre: 'Gafetes 9 × 12.5 cm (4 por hoja)', ancho: 216, alto: 279, html: () => `<div class="hoja" style="display:grid;grid-template-columns:90mm 90mm;grid-template-rows:125mm 125mm;gap:8mm;justify-content:center;align-content:center">${[...AUTORES, 'Equipo COATL'].map((n) => `<div class="corte" style="position:relative;background:#fff;text-align:center;overflow:hidden">
     <div class="greca" style="height:9mm"></div><div style="padding:9mm 7mm 0;display:flex;flex-direction:column;align-items:center">${LOGO(70)}
@@ -116,7 +118,7 @@ const IMPRIMIBLES = [
     <p style="font-size:10pt;line-height:1.45;margin:4mm 0 0">COATL estima la probabilidad de supervivencia y la rentabilidad de abrir un negocio en Coacalco de Berriozábal: 35 giros, 6 zonas y datos del INEGI.</p>
     <ul style="font-size:10.5pt;line-height:1.55;margin:4mm 0 0;padding-left:5mm">${pasosModelo.map((t) => `<li>${t}</li>`).join('')}</ul>
     <div style="margin-top:6mm">${ejemplo(15, 4)}</div>
-    <div style="display:flex;gap:6mm;align-items:center;margin-top:7mm"><div class="qr" style="width:40mm;height:40mm;flex:none"></div><p style="font-size:10pt;margin:0"><b>Pruébalo gratis</b> desde tu teléfono.<br><span class="m" style="font-size:7pt;color:${COL.granate}">${SITIO.replace('https://', '')}</span><br><span style="font-size:8.5pt">Opiniones: ${CONTACTO}</span></p></div>
+    <div style="display:flex;gap:6mm;align-items:center;margin-top:7mm"><div class="qr" style="width:40mm;height:40mm;flex:none"></div><p style="font-size:10pt;margin:0"><b>Pruébalo gratis</b> desde tu teléfono.<br><span class="m" style="font-size:7pt;color:${COL.granate}">${SITIO.replace('https://', '')}</span><br><span style="font-size:8.5pt">Video: <span class="m" style="font-size:7pt;color:${COL.granate}"><span style="text-transform:none;letter-spacing:.04em">${VIDEO_YT.replace('https://', '')}</span></span></span><br><span style="font-size:8.5pt">Opiniones: ${CONTACTO}</span></p></div>
     <p style="position:absolute;left:11mm;right:11mm;bottom:13mm;font-size:7.5pt;color:${COL.gris};margin:0">Feria Profesiográfica 2026 · Probabilidad y Estadística · UVM · ${AUTORES.join(', ')}</p>
     <div class="greca" style="position:absolute;left:0;right:0;bottom:0;height:8mm;transform:scaleY(-1)"></div></div>`).join('')}</div>` },
   { arch: 'lona-faldon.pdf', nombre: 'Lona del faldón (150 × 50 cm)', ancho: 1500, alto: 500, html: () => `<div class="hoja" style="background:${COL.granate}">

@@ -102,7 +102,7 @@ function videoProyecto() {
   return `<div class="video-proyecto" id="videoProyecto">
     <h3 class="banda-fotos-t">COATL en video</h3>
     <div class="video-marco">${cuerpo}</div>
-    <p class="nota-widget" id="videoNota">Recorrido guiado por el sitio, narrado por el equipo y con subtítulos en español. Se reproduce solo cuando tú lo pides.</p>
+    <p class="nota-widget" id="videoNota">Recorrido guiado por el sitio, narrado por el equipo y con subtítulos en español. Se reproduce solo cuando tú lo pides. También está <a href="https://youtu.be/2q4P1wBq6hE" target="_blank" rel="noopener">en YouTube</a> para compartirlo.</p>
   </div>`;
 }
 function copiarVideo() {

@@ -14,6 +14,7 @@ export const AUTORES = ['Miguel Antonio Cruz García', 'Bruno Alejandro López B
 export const DOCENTE = 'Mtra. Noemí Daniela Palacios Fermín';
 export const SITIO = 'https://maikolv.github.io/coatl/';
 export const REPO = 'https://github.com/Maikolv/coatl';
+export const VIDEO_YT = 'https://youtu.be/2q4P1wBq6hE';   // video del proyecto en YouTube (mismo enlace en sitio, stand y mensajes)
 export const VERSIONES = JSON.parse(leer('data/versiones.json')).versiones;
 export const VERSION = VERSIONES[VERSIONES.length - 1];
 export const FECHA = new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });

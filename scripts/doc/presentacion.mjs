@@ -76,7 +76,7 @@ export function laminas() {
   lam('Trabajo futuro', { puntos: ['Estimar los β restantes con una encuesta local.', 'Repetir la estimación con la cohorte censal de 2024.', 'Usar tablas de supervivencia por sector y tamaño.', 'Distribución de Poisson para giros de poco flujo.', 'Replicar el modelo en otros municipios.'] });
   lam('Conclusiones', { puntos: [`COATL estima ${REF.P} para el escenario de referencia, frente a ${pct(S0[3])} del promedio nacional.`, 'Anclar el modelo a la tabla oficial le da un punto de partida verificable.', 'Declarar qué es dato y qué es supuesto lo hace honesto.', 'Vigilarlo con pruebas automáticas le permitió crecer sin que sus cifras se movieran.', 'Convierte una decisión a ciegas en una decisión informada.'] });
   lam('Referencias principales', { puntos: D.FUENTES.filter((_, i) => [0, 1, 2, 3, 9, 11, 12, 13, 14].includes(i)).map((f) => f[0]), chico: true });
-  L.push({ tipo: 'cierre', titulo: 'Gracias', sub: 'maikolv.github.io/coatl', nota: D.AUTORES.join(' · ') });
+  L.push({ tipo: 'cierre', titulo: 'Gracias', sub: 'maikolv.github.io/coatl · video: youtu.be/2q4P1wBq6hE', nota: D.AUTORES.join(' · ') });
   return L;
 }
 

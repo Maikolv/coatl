@@ -22,6 +22,18 @@ if (process.argv.includes('--sitio')) {
     await p.waitForTimeout(1200);
     await p.screenshot({ path: 'docs/capturas/' + archivo + '.png', fullPage: true });
   }
+  // Recortes de un solo bloque (los usan los documentos y la miniatura del video), con el cálculo terminado.
+  await p.setViewportSize({ width: 1366, height: 1100 });
+  for (const [hash, sel, archivos] of [['simulador', '#resultados', ['resultados', 'simulador-resultados']], ['simulador', '#analisis', ['analisis']],
+    ['simulador', '#mapa', ['mapa']], ['inicio', '#explorar', ['explorar']], ['estrategia', '#fodaGrid', ['foda']], ['trazabilidad', '#trazabilidad', ['trazabilidad']]]) {
+    await p.goto(base + '#' + hash);
+    await p.waitForSelector('html[data-calculo="listo"]', { timeout: 30000 });
+    // El mapa y las grecas se animan sin parar: se recorta por coordenadas en vez de esperar a que «se quede quieto».
+    await p.evaluate((s) => { document.querySelector(s).scrollIntoView({ block: 'start' }); document.querySelectorAll('.revela').forEach((e) => e.classList.add('visible')); }, sel);
+    await p.waitForTimeout(2400);
+    const caja = await p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }; }, sel);
+    for (const a of archivos) await p.screenshot({ path: 'docs/capturas/' + a + '.png', fullPage: true, clip: caja, animations: 'disabled' });
+  }
 }
 await nav.close();
 console.log('Capturas listas');
