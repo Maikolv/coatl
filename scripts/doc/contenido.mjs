@@ -378,7 +378,7 @@ export function documentoTecnico() {
     tabla(['Giro', 'Ticket promedio', 'Costo variable', 'Demanda de referencia (clientes/día)', 'Coeficiente β', 'Fuente del β'], D.GIROS.map((g) => [g.n, mxn(g.ticket), g.cv + ' %', String(g.dem), (g.z > 0 ? '+' : g.z < 0 ? '−' : '') + Math.abs(g.z).toFixed(2), g.fz === 'denue' ? 'DENUE ± ' + g.ee.toFixed(2) : 'equipo']), { pie: 'Los 35 giros. Ticket, costo variable y demanda: estimaciones del equipo, editables en el simulador. Coeficiente β: estimado con el DENUE salvo donde se indica.', num: [1, 2, 3, 4] }),
     h1('Apéndice C. Cómo reproducir los resultados'),
     pasos(['Clonar el repositorio público y ejecutar `npm ci`.', 'Ejecutar `npm run build` para generar el sitio.', 'Ejecutar `npm test` para las pruebas unitarias.', 'Ejecutar `python scripts/validar_modelo.py` para la validación independiente.', 'Ejecutar `npm run test:e2e` para las pruebas de navegador.', 'Ejecutar `npm run entregables` para regenerar este documento, el reporte, la presentación y el libro de cálculo.']),
-    p(`Repositorio: [github.com/Maikolv/coatl](${D.REPO}). Sitio: [maikolv.github.io/coatl](${D.SITIO}).`));
+    p(`Repositorio: [github.com/Maikolv/coatl](${D.REPO}). Sitio: [maikolv.github.io/coatl](${D.SITIO}). Video: [youtu.be/2q4P1wBq6hE](${D.VIDEO_YT}).`));
   return { tipo: 'Documento técnico', titulo: 'Documento técnico', bajada: 'Fundamento estadístico, datos, especificación del modelo, resultados, arquitectura, verificación, limitaciones e historial completo de versiones de la herramienta que estima la **probabilidad de supervivencia a 3 años** y la **rentabilidad esperada** de un negocio en Coacalco de Berriozábal, Estado de México.', bloques: B };
 }
 

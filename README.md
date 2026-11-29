@@ -2,7 +2,7 @@
 
 Simulador estadístico que estima la **probabilidad de que un negocio siga operando y sea rentable al tercer año** y su **rentabilidad esperada** en Coacalco de Berriozábal, Estado de México. Declara sus supuestos y su incertidumbre en lugar de prometer certeza.
 
-**Sitio:** https://maikolv.github.io/coatl/
+**Sitio:** https://maikolv.github.io/coatl/ · **Video en YouTube:** https://youtu.be/2q4P1wBq6hE
 
 **Autores:** Miguel Antonio Cruz García · Bruno Alejandro López Bautista · Alonso Arroyo Cortés
 **Materia:** Probabilidad y Estadística · Mtra. Noemí Daniela Palacios Fermín · Feria Profesiográfica 2026
@@ -284,7 +284,7 @@ entregables/            documento técnico y reporte (PDF), presentación (PDF y
 - [Reporte técnico (PDF)](entregables/COATL_Reporte.pdf).
 - [Presentación (PDF)](entregables/COATL_Presentacion.pdf) y [PowerPoint editable](entregables/COATL_Presentacion.pptx).
 - [Libro técnico (Excel)](entregables/COATL_Libro_Tecnico.xlsx): todas las tablas del proyecto.
-- [Video de presentación](entregables/COATL_Video.mp4), con narración y subtítulos ([.srt](entregables/COATL_Video.srt)); copia ligera para Teams o correo: [COATL_Video_Teams.mp4](entregables/COATL_Video_Teams.mp4).
+- Video de presentación: [en YouTube](https://youtu.be/2q4P1wBq6hE) (miniatura: [COATL_Miniatura_YouTube.png](entregables/COATL_Miniatura_YouTube.png), `node scripts/miniatura.mjs`) y [archivo MP4](entregables/COATL_Video.mp4), con narración y subtítulos ([.srt](entregables/COATL_Video.srt)); copia ligera para Teams o correo: [COATL_Video_Teams.mp4](entregables/COATL_Video_Teams.mp4).
 - [Cotización del stand (PDF)](entregables/COATL_Stand_Cotizacion.pdf) e imprimibles en [entregables/stand/](entregables/stand/).
 - Formulario de retroalimentación: [entregables/retroalimentacion/](entregables/retroalimentacion/) (Apps Script y encabezados).
 
