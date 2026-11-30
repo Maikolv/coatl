@@ -1,142 +1,142 @@
 {
  "fuente": "INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), descarga masiva",
  "url": "https://www.inegi.org.mx/app/descarga/?ti=6",
- "sincronizado": "2026-11-13T05:28:11+00:00",
- "total_establecimientos": 6138075,
+ "sincronizado": "2026-11-30T22:46:59+00:00",
+ "total_establecimientos": 6148247,
  "entidades": 32,
  "municipios": 2478,
  "archivos": [
   {
    "archivo": "denue_01_csv.zip",
-   "bytes": 6797877
+   "bytes": 7233683
   },
   {
    "archivo": "denue_02_csv.zip",
-   "bytes": 13720130
+   "bytes": 14564552
   },
   {
    "archivo": "denue_03_csv.zip",
-   "bytes": 3893069
+   "bytes": 4154115
   },
   {
    "archivo": "denue_04_csv.zip",
-   "bytes": 3845263
+   "bytes": 4140596
   },
   {
    "archivo": "denue_05_csv.zip",
-   "bytes": 12113938
+   "bytes": 12930257
   },
   {
    "archivo": "denue_06_csv.zip",
-   "bytes": 3788726
+   "bytes": 4055493
   },
   {
    "archivo": "denue_07_csv.zip",
-   "bytes": 21392585
+   "bytes": 22483597
   },
   {
    "archivo": "denue_08_csv.zip",
-   "bytes": 13749250
+   "bytes": 14624505
   },
   {
    "archivo": "denue_09_csv.zip",
-   "bytes": 45439249
+   "bytes": 48157585
   },
   {
    "archivo": "denue_10_csv.zip",
-   "bytes": 6911602
+   "bytes": 7364582
   },
   {
    "archivo": "denue_11_csv.zip",
-   "bytes": 27962614
+   "bytes": 29852393
   },
   {
    "archivo": "denue_12_csv.zip",
-   "bytes": 15554083
+   "bytes": 16708488
   },
   {
    "archivo": "denue_13_csv.zip",
-   "bytes": 15059273
+   "bytes": 16144815
   },
   {
    "archivo": "denue_14_csv.zip",
-   "bytes": 39432220
+   "bytes": 41956392
   },
   {
    "archivo": "denue_15_1_csv.zip",
-   "bytes": 50572588
+   "bytes": 54113828
   },
   {
    "archivo": "denue_15_2_csv.zip",
-   "bytes": 30236017
+   "bytes": 32313116
   },
   {
    "archivo": "denue_16_csv.zip",
-   "bytes": 26873186
+   "bytes": 28544594
   },
   {
    "archivo": "denue_17_csv.zip",
-   "bytes": 9975747
+   "bytes": 10641214
   },
   {
    "archivo": "denue_18_csv.zip",
-   "bytes": 6601995
+   "bytes": 7081468
   },
   {
    "archivo": "denue_19_csv.zip",
-   "bytes": 21475515
+   "bytes": 22796450
   },
   {
    "archivo": "denue_20_csv.zip",
-   "bytes": 24928890
+   "bytes": 26630273
   },
   {
    "archivo": "denue_21_csv.zip",
-   "bytes": 37421731
+   "bytes": 39807119
   },
   {
    "archivo": "denue_22_csv.zip",
-   "bytes": 10382206
+   "bytes": 11084843
   },
   {
    "archivo": "denue_23_csv.zip",
-   "bytes": 5926665
+   "bytes": 6339967
   },
   {
    "archivo": "denue_24_csv.zip",
-   "bytes": 11881223
+   "bytes": 12696395
   },
   {
    "archivo": "denue_25_csv.zip",
-   "bytes": 12902619
+   "bytes": 14415575
   },
   {
    "archivo": "denue_26_csv.zip",
-   "bytes": 12405139
+   "bytes": 13254281
   },
   {
    "archivo": "denue_27_csv.zip",
-   "bytes": 8348151
+   "bytes": 8983226
   },
   {
    "archivo": "denue_28_csv.zip",
-   "bytes": 13747403
+   "bytes": 14637360
   },
   {
    "archivo": "denue_29_csv.zip",
-   "bytes": 8840434
+   "bytes": 9478273
   },
   {
    "archivo": "denue_30_csv.zip",
-   "bytes": 34453409
+   "bytes": 36679031
   },
   {
    "archivo": "denue_31_csv.zip",
-   "bytes": 10832360
+   "bytes": 11748382
   },
   {
    "archivo": "denue_32_csv.zip",
-   "bytes": 6733922
+   "bytes": 7235592
   }
  ],
  "sectores_scian": {
@@ -311,9 +311,9 @@
  },
  "validacion_api": {
   "consulta": "API DENUE · Cuantificar · Coacalco de Berriozábal (15020) · todas las actividades",
-  "fecha": "2026-11-13T07:08:28+00:00",
-  "total_api": 11557,
-  "total_descarga": 11554,
-  "coincide": false
+  "fecha": "2026-11-30T22:47:02+00:00",
+  "total_api": 11570,
+  "total_descarga": 11570,
+  "coincide": true
  }
 }
