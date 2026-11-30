@@ -282,7 +282,8 @@ entregables/            documento técnico y reporte (PDF), presentación (PDF y
 
 - [Documento técnico (PDF)](entregables/COATL_Documento_Tecnico.pdf): fundamento, datos, modelo, resultados, verificación, limitaciones e historial completo de versiones.
 - [Reporte técnico (PDF)](entregables/COATL_Reporte.pdf).
-- [Presentación (PDF)](entregables/COATL_Presentacion.pdf) y [PowerPoint editable](entregables/COATL_Presentacion.pptx).
+- [Presentación (PDF)](entregables/COATL_Presentacion.pdf) y [PowerPoint con notas del expositor](entregables/COATL_Presentacion.pptx): 22 láminas con fotos reales de Coacalco (créditos en la última lámina).
+- [Guion del expositor (PDF)](entregables/COATL_Presentacion_Guion.pdf): cada lámina con lo que conviene decir, quién la expone y el tiempo.
 - [Libro técnico (Excel)](entregables/COATL_Libro_Tecnico.xlsx): todas las tablas del proyecto.
 - Video de presentación: [en YouTube](https://youtu.be/2q4P1wBq6hE) (miniatura: [COATL_Miniatura_YouTube.png](entregables/COATL_Miniatura_YouTube.png), `node scripts/miniatura.mjs`) y [archivo MP4](entregables/COATL_Video.mp4), con narración y subtítulos ([.srt](entregables/COATL_Video.srt)); copia ligera para Teams o correo: [COATL_Video_Teams.mp4](entregables/COATL_Video_Teams.mp4).
 - [Cotización del stand (PDF)](entregables/COATL_Stand_Cotizacion.pdf) e imprimibles en [entregables/stand/](entregables/stand/).

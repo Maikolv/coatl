@@ -428,5 +428,5 @@ export function reporte() {
     tablaEvolucion(),
     ...historial(false),
     h1('Referencias'), pasos(D.FUENTES.map(([t, u]) => (u ? `${t} [${u.replace(/^https?:\/\//, '').slice(0, 70)}](${u})` : t))));
-  return { tipo: 'Reporte técnico', titulo: 'Reporte técnico', bajada: 'Síntesis del problema, los datos, el método, los resultados, la verificación, las limitaciones y la evolución del proyecto, con las cifras calculadas por el propio modelo.', bloques: B };
+  return { tipo: 'Reporte técnico', foto: 'plaza', titulo: 'Reporte técnico', bajada: 'Síntesis del problema, los datos, el método, los resultados, la verificación, las limitaciones y la evolución del proyecto, con las cifras calculadas por el propio modelo.', bloques: B };
 }
