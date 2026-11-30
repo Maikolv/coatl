@@ -1,7 +1,8 @@
 // Genera los documentos de COATL desde el propio modelo:
 //   entregables/COATL_Documento_Tecnico.pdf   documento extenso (nivel tesis) con el historial completo de versiones
 //   entregables/COATL_Reporte.pdf             reporte técnico
-//   entregables/COATL_Presentacion.pdf/.pptx  presentación
+//   entregables/COATL_Presentacion.pdf/.pptx  presentación (el PPTX lleva las notas del expositor)
+//   entregables/COATL_Presentacion_Guion.pdf  guion del expositor: miniatura y notas de cada lámina
 //   entregables/COATL_Libro_Tecnico.xlsx      libro de cálculo con todas las tablas
 // Uso: node scripts/documentos.mjs [tecnico] [reporte] [presentacion] [excel]   (sin argumentos: todos)
 import fs from 'node:fs';

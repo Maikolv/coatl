@@ -54,7 +54,7 @@ const CSS_DOC = `${FUENTES_CSS}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:400 10.4pt/1.56 "Hanken Grotesk",sans-serif;color:${COL.tinta}}
 h1{font:800 22pt/1.12 "Bricolage Grotesque",sans-serif;color:${COL.rojo};break-before:page;margin:0 0 4pt}
-h1 .num{display:block;font:400 9pt "Spline Sans Mono",monospace;letter-spacing:.16em;color:${COL.granate};margin-bottom:4pt;text-transform:uppercase}
+h1 .num{display:table;font:400 8.5pt "Spline Sans Mono",monospace;letter-spacing:.16em;color:#fff;background:${COL.rojo};border-radius:99px;padding:2pt 9pt;margin-bottom:6pt;text-transform:uppercase}
 .greca{height:10pt;background:${GRECA_URI()} repeat-x;background-size:auto 10pt;margin:6pt 0 12pt}
 h2{font:800 13.5pt/1.2 "Bricolage Grotesque",sans-serif;color:${COL.granate};margin:15pt 0 5pt;break-after:avoid}
 h3{font:700 11pt/1.25 "Hanken Grotesk",sans-serif;color:${COL.tinta};margin:11pt 0 4pt;break-after:avoid}
@@ -64,7 +64,7 @@ li{margin-bottom:3pt;text-align:justify}
 strong{font-weight:700}
 a{color:${COL.rojo};text-decoration:none}
 code{font:400 9pt "Spline Sans Mono",monospace;color:${COL.granate}}
-table{width:100%;border-collapse:collapse;font-size:8.7pt;line-height:1.35;margin:6pt 0 3pt}
+table{width:100%;border-collapse:collapse;font-size:8.7pt;line-height:1.35;margin:6pt 0 3pt;border-top:2pt solid ${COL.rojo}}
 thead{display:table-header-group}
 th{background:${COL.granate};color:#fff;font:800 8.6pt "Bricolage Grotesque",sans-serif;text-align:left;padding:4pt 6pt;vertical-align:bottom}
 td{padding:3.4pt 6pt;border-bottom:.5pt solid ${COL.niebla};vertical-align:top}
@@ -73,21 +73,24 @@ tr{break-inside:avoid}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pie{font:italic 400 8.4pt "Hanken Grotesk",sans-serif;color:${COL.gris};text-align:center;margin:2pt 0 11pt}
 .formula{font:400 9.3pt/1.5 "Spline Sans Mono",monospace;background:${COL.rosa};border-left:3pt solid ${COL.rojo};padding:6pt 10pt;margin:6pt 0 9pt;white-space:pre-wrap;break-inside:avoid}
-.nota{background:${COL.hueso};border-left:4pt solid ${COL.rojo};padding:7pt 11pt;margin:8pt 0 10pt;break-inside:avoid}
+.nota{background:${COL.hueso};border-left:4pt solid ${COL.rojo};border-radius:0 5pt 5pt 0;padding:7pt 11pt;margin:8pt 0 10pt;break-inside:avoid}
 .nota p{margin:0}
 figure{margin:9pt 0 3pt;text-align:center;break-inside:avoid}
 figure img{max-width:100%;max-height:118mm;border:.5pt solid ${COL.niebla};border-radius:4pt}
-.portada{height:232mm;display:flex;flex-direction:column;break-after:page}
-.portada .tipo{font:400 9pt "Spline Sans Mono",monospace;letter-spacing:.2em;color:${COL.rojo};text-transform:uppercase;margin-top:26mm}
+.portada{height:226mm;display:flex;flex-direction:column;break-after:page}
+.portada .tipo{font:400 9pt "Spline Sans Mono",monospace;letter-spacing:.2em;color:${COL.rojo};text-transform:uppercase;margin-top:4mm}
 .portada .marca{display:flex;align-items:center;gap:14pt;margin-top:10pt}
 .portada .marca b{font:800 76pt/1 "Bricolage Grotesque",sans-serif;color:${COL.rojo}}
 .portada .lema{font:800 17pt/1.2 "Bricolage Grotesque",sans-serif;color:${COL.granate};margin-top:6pt}
-.portada .titulo{font:800 25pt/1.15 "Bricolage Grotesque",sans-serif;color:${COL.tinta};margin-top:16mm}
+.portada .titulo{font:800 25pt/1.15 "Bricolage Grotesque",sans-serif;color:${COL.tinta};margin-top:7mm}
+.foto-portada{margin:4mm 0 0;position:relative;height:56mm;border-radius:6pt;overflow:hidden}
+.foto-portada img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0;max-height:none}
+.foto-portada figcaption{position:absolute;right:6pt;bottom:6pt;background:rgba(56,7,15,.75);color:#fff;font:400 6.8pt "Spline Sans Mono",monospace;padding:2pt 6pt;border-radius:3pt}
 .portada .bajada{font-size:11.5pt;line-height:1.5;margin-top:6pt;max-width:150mm;text-align:left}
 .portada .ficha{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10pt 22pt;border-top:2pt solid ${COL.rojo};padding-top:10pt}
 .portada .ficha span{display:block;font:400 7.6pt "Spline Sans Mono",monospace;letter-spacing:.14em;color:${COL.rojo};text-transform:uppercase}
 .portada .ficha div{font-size:10pt;line-height:1.4}
-.indice{break-after:page}
+.indice{break-before:page;break-after:page;padding-top:8pt}
 .indice h1{break-before:auto}
 .indice ol{list-style:none;margin:0;padding:0}
 .indice li{display:flex;align-items:baseline;gap:5pt;margin:0;padding:2.2pt 0;text-align:left}
@@ -100,7 +103,13 @@ figure img{max-width:100%;max-height:118mm;border:.5pt solid ${COL.niebla};borde
 .version h3{margin:0 0 3pt;color:${COL.rojo};font:800 12pt "Bricolage Grotesque",sans-serif}
 .version .meta{font:400 8pt "Spline Sans Mono",monospace;color:${COL.gris};margin-bottom:4pt}`;
 
-export function htmlDocumento({ tipo, titulo, bajada, bloques, paginas = {} }) {
+/* Foto real de portada (Wikimedia Commons), con su crédito visible. */
+const FOTOS_PORTADA = {
+  palacio: ['assets/img/palacio-coacalco.webp', 'Palacio Municipal de Coacalco. Foto: ProtoplasmaKid · CC BY-SA 4.0 · Wikimedia Commons'],
+  plaza: ['assets/img/escenarios/plaza-coacalco.webp', 'Plaza Coacalco, corredor Vía López Portillo. Foto: Tbhotch · CC BY-SA 4.0 · Wikimedia Commons'],
+  valle: ['assets/img/escenarios/valle.webp', 'Vista hacia el valle desde Puerta Coacalco. Foto: ArCaRa · CC BY 3.0 · Wikimedia Commons'],
+};
+export function htmlDocumento({ tipo, titulo, bajada, bloques, paginas = {}, foto = 'palacio' }) {
   let c1 = 0, c2 = 0, c3 = 0, nT = 0, nF = 0;
   const indice = [];
   const cuerpo = bloques.map((b) => {
@@ -121,6 +130,7 @@ export function htmlDocumento({ tipo, titulo, bajada, bloques, paginas = {} }) {
   const toc = `<section class="indice"><h1>Índice</h1><div class="greca"></div><ol>${indice.map((i) => `<li class="n${i.n}"><a href="#${i.id}">${i.n === 1 ? 'Capítulo ' + i.num + '. ' : i.num + ' '}${esc(i.txt)}</a><i></i><b>${paginas[i.id] || ''}</b></li>`).join('')}</ol></section>`;
   const portada = `<section class="portada"><p class="tipo">${esc(tipo)} · versión ${VERSION.id.replace('v', '')} · ${esc(FECHA)}</p>
     <div class="marca">${LOGO(74)}<b>COATL</b></div><p class="lema">Cálculo de Oportunidad y Análisis Territorial Local</p><div class="greca"></div>
+    ${FOTOS_PORTADA[foto] ? `<figure class="foto-portada"><img src="${imagenURI(FOTOS_PORTADA[foto][0], { ancho: 1600 })}" alt=""><figcaption>${esc(FOTOS_PORTADA[foto][1])}</figcaption></figure>` : ''}
     <p class="titulo">${esc(titulo)}</p><p class="bajada">${enLinea(bajada)}</p>
     <div class="ficha"><div><span>Autores</span>${AUTORES.map(esc).join('<br>')}</div><div><span>Proyecto</span>Feria Profesiográfica 2026<br>Probabilidad y Estadística<br>UVM</div>
     <div><span>Docente</span>${esc(DOCENTE)}</div><div><span>Sitio</span>${esc(SITIO.replace('https://', ''))}</div></div></section>`;
