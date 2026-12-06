@@ -224,7 +224,6 @@ No se usó WebGL: CLAUDE.md lo rechaza. La profundidad se logra con SVG, 2.5D y 
 - **Aviso legal**: artículos de uso aceptable (sin uso automatizado o masivo de la IA), licencias de terceros (fotos enlazadas a docs/RECURSOS.md, ODbL de OpenStreetMap, OFL, Leaflet/Chart.js, términos del INEGI) y recomendación de revisión por un abogado; numeración § continua verificada por e2e.
 - **Entregables**: `npm run entregables` reconstruye el sitio, rehace diagrama, Word y PowerPoint desde el modelo y, si hay LibreOffice, los convierte a PDF; el flujo `.github/workflows/entregables.yml` hace lo mismo en cada cambio a `main` y los publica como artefacto (sin commits).
 - **Revisión cruzada con Codex** (solo lectura): detectó que el selector de impresión podía ocultar la propia sección Estrategia y la pérdida de foco al recalcular las casillas; ambos corregidos.
-- **Stand físico**: propuesta en docs/STAND.md.
 
 ## 13. v11 — negocio con nombre, mejora del negocio, reporte propio e identidad en movimiento
 

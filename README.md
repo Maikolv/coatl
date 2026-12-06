@@ -155,7 +155,6 @@ Cada captura es la página completa del sitio publicado, sin cortes (`node scrip
 - **Reporte propio en PDF e imagen**: solo lo relevante del negocio, con la identidad de COATL; la imagen sale a 3,200 px de ancho.
 - **Plantilla de Excel con guía** para el apartado de empresas (`node scripts/plantilla_excel.mjs`).
 - **Identidad en movimiento**: grecas que avanzan y carruseles de fotos en Inicio y Territorio, con botón para pausar el movimiento.
-- **Stand físico**: tres propuestas austeras y acumulativas ($410 a $1,660) en [docs/STAND.md](docs/STAND.md), con cotización por partida, visualizaciones generadas con Codex e imprimibles a tamaño real (`node scripts/stand.mjs`).
 - **Contacto y opinión**: correo del equipo [A660136406@my.uvm.edu.mx](mailto:A660136406@my.uvm.edu.mx); sección «Tu opinión» en Inicio (arma un correo, no guarda ni envía nada) y formulario de Google de retroalimentación (`node scripts/retroalimentacion.mjs`).
 
 - **IA de COATL sin clave para el visitante**: el asistente y «Describe tu negocio» usan Gemini con la clave del proyecto, guardada en un intermediario de Vercel ([docs/GEMINI.md](docs/GEMINI.md)); sin red, responde el motor local.
@@ -339,7 +338,7 @@ entregables/            documento técnico y reporte (PDF), presentación (PDF y
 - [Guion del expositor (PDF)](entregables/COATL_Presentacion_Guion.pdf): cada lámina con lo que conviene decir, quién la expone y el tiempo.
 - [Libro técnico (Excel)](entregables/COATL_Libro_Tecnico.xlsx): todas las tablas del proyecto.
 - Video de presentación: [en YouTube](https://youtu.be/2q4P1wBq6hE) (miniatura: [COATL_Miniatura_YouTube.png](entregables/COATL_Miniatura_YouTube.png), `node scripts/miniatura.mjs`) y [archivo MP4](entregables/COATL_Video.mp4), con narración y subtítulos ([.srt](entregables/COATL_Video.srt)); copia ligera para Teams o correo: [COATL_Video_Teams.mp4](entregables/COATL_Video_Teams.mp4).
-- [Cotización del stand (PDF)](entregables/COATL_Stand_Cotizacion.pdf) e imprimibles en [entregables/stand/](entregables/stand/).
+- Feria (todo digital): tarjetas QR de cada recurso en [entregables/feria/qr/](entregables/feria/qr/) y videos en bucle de los recursos y de la presentación en [entregables/feria/](entregables/feria/) (`node scripts/visuales_feria.mjs`). Los enlaces de Drive están en solo lectura.
 - Formulario de retroalimentación: [entregables/retroalimentacion/](entregables/retroalimentacion/) (Apps Script y encabezados).
 
 Todo se regenera con `npm run entregables` (el video, con `npm run entregables -- --video`).
