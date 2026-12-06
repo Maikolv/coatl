@@ -156,7 +156,7 @@ Antes de dar algo por terminado: build, `npm test`, validador Python, e2e en ver
 - QR: base = la página si no es local; si es local, `<link rel="canonical">`.
 - Documentos Word y pitch heredados retirados; los entregables son PDF, PPTX y XLSX de `scripts/documentos.mjs`.
 
-## Pendiente
+## Notas varias (resueltas)
 
 - Monte Carlo y el rango plausible de P se calculan en un Web Worker desde un Blob generado por el build. Si falla el Worker, se usa el motor síncrono.
 

@@ -1,14 +1,32 @@
-Asunto: COATL · Proyecto terminado (Feria Profesiográfica 2026)
+Asunto: COATL · Entrega final del proyecto (Feria Profesiográfica 2026)
 
 Buen día, Mtra. Noemí Daniela Palacios Fermín:
 
-Le informamos que el proyecto COATL está terminado en su totalidad y listo para la Feria Profesiográfica 2026.
+Le compartimos la entrega final de COATL (Cálculo de Oportunidad y Análisis Territorial Local), nuestro proyecto de Probabilidad y Estadística para la Feria Profesiográfica 2026. COATL estima la probabilidad de que un negocio siga operando a tres años y su rentabilidad esperada en Coacalco de Berriozábal, con datos del INEGI (DENUE, Censos Económicos y ENOE), regresión logística, análisis de supervivencia y simulación de Monte Carlo.
 
-Sitio: https://maikolv.github.io/coatl/
+Sitio en línea: https://maikolv.github.io/coatl/
+Video de presentación (YouTube): https://youtu.be/2q4P1wBq6hE
+Carpeta con todos los entregables: https://drive.google.com/drive/folders/1kb8ANm7uDamIuPbDYuoZbpLYjynN8VqX
 
-Adjuntamos el documento técnico, el reporte, la presentación, el libro de Excel, el video y la cotización del stand.
+Entregables:
+- Documento técnico (PDF, 51 páginas): https://drive.google.com/file/d/1XifvyfTMXc31nBEo81E4-ASj038yMlPU/view
+- Reporte (PDF): https://drive.google.com/file/d/17nryeqI0wb9utfLcgPN8pg0yNfIO4kWx/view
+- Presentación (Google Slides): https://docs.google.com/presentation/d/14ytH-_QIS4lx4btNtjcGzo4Kl_-MYj2VPFf4JIlYb6o/edit
+- Presentación (PowerPoint): https://drive.google.com/file/d/1sfz51EZqKDJxruS--dU9mbXrI2gCkzfh/view
+- Presentación (PDF): https://github.com/Maikolv/coatl/raw/main/entregables/COATL_Presentacion.pdf
+- Guion del expositor (PDF): https://drive.google.com/file/d/1D4zlMwWfPi9URtMHcmPY25bUpRGm8TTE/view
+- Libro de cálculo (Google Sheets): https://docs.google.com/spreadsheets/d/1AaDOowAbFgWx5f7UKssHVM6eZMfbArAtJYbK0GC3i_Q/edit
+- Libro de cálculo (Excel): https://drive.google.com/file/d/1kwK67A2ckb1BO7-y6Qc-dYPIKqBqpOEO/view
+- Video en calidad completa: https://github.com/Maikolv/coatl/raw/main/entregables/COATL_Video.mp4
+- Subtítulos: https://drive.google.com/file/d/1VrE4RHjtgXVvAm9E49ybLqR9a0SruLa6/view
+- Diagrama del proceso: https://drive.google.com/file/d/1T1LABV24t25chZKHkwPkuCsxY25iocwK/view
+- Cotización del stand: https://drive.google.com/file/d/1SY0JOOYIzGCMUa7kxXhRwy3_2ZyTGAH2/view
+- Logotipo: https://drive.google.com/file/d/1TLId9QKyjGLUNyIhvHrb-ag5ZguZz_80/view
+- Código fuente e historial de versiones: https://github.com/Maikolv/coatl
 
-Quedamos atentos a sus indicaciones.
+Puede abrir y editar los archivos de Drive sin iniciar sesión, por si desea dejarnos comentarios o correcciones directamente en ellos.
+
+Quedamos atentos a sus comentarios.
 
 Saludos cordiales,
 Miguel Antonio Cruz García
