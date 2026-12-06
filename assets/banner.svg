@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="COATL: ¿tu negocio sobrevive tres años en Coacalco? Probabilidad y rentabilidad con datos del INEGI">
+  <defs>
+    <!-- Greca escalonada (xicalcoliuhqui), la misma idea del borde del sitio -->
+    <pattern id="greca" width="48" height="24" patternUnits="userSpaceOnUse">
+      <rect width="48" height="24" fill="#5E0918"/>
+      <path d="M0 24V18H6V12H12V6H18V0H30V6H36V12H42V18H48V24Z" fill="#C8102E"/>
+      <path d="M14 24V18H20V12H28V18H34V24Z" fill="#FBF6F3"/>
+    </pattern>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8E1023"/>
+      <stop offset="1" stop-color="#5E0918"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#fondo)"/>
+  <rect y="0" width="1280" height="24" fill="url(#greca)"/>
+  <rect y="296" width="1280" height="24" fill="url(#greca)" transform="rotate(180 640 308)"/>
+  <rect y="24" width="1280" height="2" fill="#FBF6F3" opacity=".5"/>
+  <rect y="294" width="1280" height="2" fill="#FBF6F3" opacity=".5"/>
+  <!-- Logotipo oficial (entregables/COATL_Logo.svg) -->
+  <g transform="translate(88 76) scale(0.55)">
+    <rect width="304" height="304" rx="64" fill="#C8102E"/>
+    <rect x="3" y="3" width="298" height="298" rx="61" fill="none" stroke="#FBF6F3" stroke-opacity=".35" stroke-width="6"/>
+    <path d="M144 96H240V136H184V176H144V216H64V176H104V136H144Z" fill="#FFFFFF"/>
+    <circle cx="220" cy="116" r="14" fill="#C8102E"/>
+  </g>
+  <g font-family="'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
+    <text x="300" y="138" font-size="84" font-weight="800" fill="#FBF6F3" letter-spacing="6">COATL</text>
+    <text x="304" y="176" font-size="24" fill="#F3C9CF" letter-spacing="1">Cálculo de Oportunidad y Análisis Territorial Local</text>
+    <text x="304" y="224" font-size="30" font-weight="700" fill="#FBF6F3">¿Tu negocio sobrevive tres años en Coacalco?</text>
+    <text x="304" y="262" font-size="17" fill="#F3C9CF" letter-spacing="2.5">REGRESIÓN LOGÍSTICA · SUPERVIVENCIA · MONTE CARLO · DATOS DEL INEGI</text>
+  </g>
+  <!-- Resultado de referencia -->
+  <g font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" text-anchor="middle">
+    <rect x="1018" y="84" width="184" height="152" rx="16" fill="#FBF6F3" fill-opacity=".08" stroke="#FBF6F3" stroke-opacity=".3"/>
+    <text x="1110" y="118" font-size="15" fill="#F3C9CF" letter-spacing="1.5">CAFETERÍA · LOS HÉROES</text>
+    <text x="1110" y="180" font-size="56" font-weight="800" fill="#FBF6F3">40.9 %</text>
+    <text x="1110" y="212" font-size="15" fill="#F3C9CF">sigue abierta a 3 años</text>
+  </g>
+</svg>

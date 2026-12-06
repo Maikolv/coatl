@@ -1,13 +1,64 @@
-<p align="center"><img src="assets/icono/coatl-192.png" alt="Logotipo de COATL" width="120" height="120"></p>
+<p align="center">
+  <a href="https://maikolv.github.io/coatl/"><img src="assets/banner.svg" alt="COATL: ¿tu negocio sobrevive tres años en Coacalco? Probabilidad y rentabilidad con datos del INEGI" width="100%"></a>
+</p>
 
-# COATL · Cálculo de Oportunidad y Análisis Territorial Local
+<h1 align="center">COATL · Cálculo de Oportunidad y Análisis Territorial Local</h1>
 
-Simulador estadístico que estima la **probabilidad de que un negocio siga operando y sea rentable al tercer año** y su **rentabilidad esperada** en Coacalco de Berriozábal, Estado de México. Declara sus supuestos y su incertidumbre en lugar de prometer certeza.
+<p align="center">
+  <b>Simulador estadístico de supervivencia y rentabilidad de negocios en Coacalco de Berriozábal, Estado de México.</b><br>
+  Estima la probabilidad de que un negocio siga abierto a tres años y lo que puede ganar, con datos del INEGI, y declara sus supuestos y su incertidumbre en lugar de prometer certeza.
+</p>
 
-**Sitio:** https://maikolv.github.io/coatl/ · **Video en YouTube:** https://youtu.be/2q4P1wBq6hE
+<p align="center">
+  <a href="https://maikolv.github.io/coatl/"><img src="https://img.shields.io/badge/ABRIR%20EL%20SIMULADOR-%E2%86%92-C8102E?style=for-the-badge&labelColor=7A0C1F" alt="Abrir el simulador"></a>
+  <a href="https://youtu.be/2q4P1wBq6hE"><img src="https://img.shields.io/badge/VER%20EL%20VIDEO-YouTube-C8102E?style=for-the-badge&logo=youtube&logoColor=FBF6F3&labelColor=7A0C1F" alt="Ver el video en YouTube"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Maikolv/coatl/actions/workflows/pages.yml"><img src="https://github.com/Maikolv/coatl/actions/workflows/pages.yml/badge.svg" alt="Pruebas y deploy"></a>
+  <a href="https://github.com/Maikolv/coatl/actions/workflows/denue.yml"><img src="https://github.com/Maikolv/coatl/actions/workflows/denue.yml/badge.svg" alt="Sincronizar DENUE"></a>
+  <a href="https://github.com/Maikolv/coatl/actions/workflows/entregables.yml"><img src="https://github.com/Maikolv/coatl/actions/workflows/entregables.yml/badge.svg" alt="Entregables"></a>
+  <br>
+  <img src="https://img.shields.io/badge/datos-INEGI%20%C2%B7%20DENUE%20%C2%B7%20ENOE-C8102E?labelColor=7A0C1F" alt="Datos: INEGI, DENUE y ENOE">
+  <img src="https://img.shields.io/badge/validaci%C3%B3n-AUC%200.58%20fuera%20de%20muestra-C8102E?labelColor=7A0C1F" alt="Validación fuera de muestra: AUC 0.58">
+  <img src="https://img.shields.io/badge/giros-35-C8102E?labelColor=7A0C1F" alt="35 giros">
+  <img src="https://img.shields.io/badge/zonas-6%20%C2%B7%2070%20AGEB-C8102E?labelColor=7A0C1F" alt="6 zonas y 70 AGEB">
+  <img src="https://img.shields.io/badge/accesibilidad-WCAG%202.1%20AA-C8102E?labelColor=7A0C1F" alt="Accesibilidad WCAG 2.1 AA">
+  <img src="https://img.shields.io/badge/instalable-tel%C3%A9fono%20y%20PC-C8102E?labelColor=7A0C1F" alt="Instalable en teléfono y PC">
+  <img src="https://img.shields.io/badge/sin%20servidor-HTML%20%C2%B7%20JS-C8102E?labelColor=7A0C1F" alt="Sin servidor: HTML y JavaScript">
+  <img src="https://img.shields.io/badge/idioma-espa%C3%B1ol-C8102E?labelColor=7A0C1F" alt="Idioma: español">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-FBF6F3?labelColor=7A0C1F" alt="Licencia: todos los derechos reservados"></a>
+</p>
+
+<p align="center">
+  <a href="#qué-hace">Qué hace</a> ·
+  <a href="#capturas-del-proyecto">Capturas</a> ·
+  <a href="#cómo-correr">Cómo correr</a> ·
+  <a href="#metodología">Metodología</a> ·
+  <a href="#entregables">Entregables</a> ·
+  <a href="docs/METODOLOGIA.md">Fórmulas</a> ·
+  <a href="#licencia">Licencia</a>
+</p>
+
+<p align="center">
+  <a href="https://maikolv.github.io/coatl/"><img src="docs/capturas/portada.png" alt="Portada del sitio de COATL" width="100%"></a>
+</p>
+
+> [!NOTE]
+> Es una sola página estática, sin cuentas ni servidor propio: todo se calcula en el navegador y no se recopilan datos personales. Los resultados son estimaciones estadísticas, no asesoría financiera, y ninguno promete que un negocio vaya a sobrevivir.
+
+<table>
+<tr>
+<td width="33%" valign="top"><h3>Medir</h3>Probabilidad de seguir abierto a tres años con regresión logística, coeficientes de giro y zona estimados con el DENUE del INEGI y validados fuera de muestra con negocios reales de Coacalco.</td>
+<td width="33%" valign="top"><h3>Simular</h3>Curva de supervivencia con la tabla oficial del INEGI y 2,000 años de operación en Monte Carlo con semilla fija: años malos, típicos y buenos, utilidad, ROI, recuperación y VPN.</td>
+<td width="33%" valign="top"><h3>Planear</h3>Palancas ordenadas por los puntos de probabilidad que ganan, FODA dinámico, plan por etapas con reglas de salida y un reporte en PDF con QR para llevar en el teléfono.</td>
+</tr>
+</table>
+
+**Escenario de referencia** (cafetería en Los Héroes, valores por defecto): **40.9 %** de probabilidad de seguir abierta a tres años (rango plausible de 33.4 a 48.9 %), utilidad de $60,371 al mes, ROI de 302.9 %, recuperación en 4 meses y VPN de $736,085.
 
 **Autores:** Miguel Antonio Cruz García · Bruno Alejandro López Bautista · Alonso Arroyo Cortés
-**Materia:** Probabilidad y Estadística · Mtra. Noemí Daniela Palacios Fermín · Feria Profesiográfica 2026
+**Materia:** Probabilidad y Estadística · Mtra. Noemí Daniela Palacios Fermín · Feria Profesiográfica 2026 · UVM
 
 ## Qué hace
 
@@ -26,7 +77,7 @@ Simulador estadístico que estima la **probabilidad de que un negocio siga opera
 
 ## Capturas del proyecto
 
-Única sección con imágenes. Cada captura es la página completa del sitio publicado, sin cortes (`node scripts/capturas.mjs --sitio`).
+Cada captura es la página completa del sitio publicado, sin cortes (`node scripts/capturas.mjs --sitio`).
 
 <details open><summary><b>Inicio</b></summary>
 
@@ -122,7 +173,7 @@ Simulador estadístico que estima la **probabilidad de que un negocio siga opera
 - **Giros sin límite**: los 35 calibrados, las 989 actividades del SCIAN o cualquier nombre que escribas (giro propio con la plantilla más parecida, rotulada «estimación del equipo»).
 
 - **Páginas por apartado**: Inicio, Territorio, DENUE, Simulador, Empresas, Estrategia, Metodología y Legal. Cada uno tiene su propia dirección (`#simulador`, `#denue`…), y `?vista=todo` muestra el sitio completo en una sola página.
-- **Describe tu situación**: escribe o dicta tu negocio y el simulador ajusta los parámetros. El intérprete local funciona sin conexión; Claude es opcional, con tu propia clave.
+- **Describe tu situación**: escribe o dicta tu negocio y el simulador ajusta los parámetros. El intérprete local funciona sin conexión; con internet lo apoya la IA de COATL, sin clave para el visitante.
 - **989 actividades del SCIAN** como giros, cada una con su competencia real del DENUE, más costos fijos propios sin límite.
 - **Pestañas de apartados**: cada apartado que abres queda como pestaña dentro de COATL (cambiar y cerrar, como en un navegador).
 - Fotos reales de cada zona y de escenarios de Coacalco ([docs/RECURSOS.md](docs/RECURSOS.md)).
@@ -299,7 +350,8 @@ Fichas con fórmulas en [docs/METODOLOGIA.md](docs/METODOLOGIA.md) y diagrama de
 
 
 **Limitaciones:**
-- Los β son supuestos del equipo, no estimaciones con microdatos.
+- Los β de giro y zona se estimaron con el DENUE y la formalidad con la ENOE; experiencia, reserva, marketing y deuda siguen siendo supuestos del equipo.
+- La validación fuera de muestra es modesta (AUC 0.58) y se publica tal cual.
 - S₀(t) es la tabla nacional.
 - Las cifras financieras son antes de impuestos.
 
