@@ -110,7 +110,8 @@ flecha([[nodos.ajusta.izq, nodos.ajusta.y + 34], [nodos.ajusta.izq - 30, nodos.a
 partes.push(`<text x="${cx(1)}" y="${yb + 30}" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="12" fill="${C.gris}">Bucle de retroalimentación</text>`);
 
 // ---- Lienzo: carriles, greca y títulos ----
-const greca = (y) => { let s = ''; for (let x = 0; x < W; x += 24) s += `<path d="M${x},${y + 12} h8 v-8 h8 v8 h8" fill="none" stroke="${C.rojo}" stroke-width="2"/>`; return s; };
+// La greca escalonada del sitio (misma figura y orientación arriba y abajo), 12 px de alto.
+const greca = (y) => { let s = ''; for (let x = 0; x < W; x += 48) s += `<g transform="translate(${x} ${y}) scale(0.6667)" fill="${C.rojo}"><path d="M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H12 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H48 V18 Z"/><rect x="28" y="7" width="4" height="4"/><rect x="64" y="7" width="4" height="4"/></g>`; return s; };
 const carriles = CARRILES.map((t, i) => {
   const x = X0 + ANCHO_CARRIL * i;
   return `<rect x="${x}" y="${Y0}" width="${ANCHO_CARRIL}" height="${ALTO}" fill="${i % 2 ? C.blanco : C.hueso}" stroke="${C.rosa}"/>` +

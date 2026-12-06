@@ -192,7 +192,7 @@ const CSS = `${FUENTES_CSS}
 *{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:400 20px/1.4 "Hanken Grotesk",sans-serif;color:${COL.tinta}}
 .lam{width:1280px;height:720px;position:relative;overflow:hidden;background:${COL.hueso};break-after:page;padding:124px 56px 50px}
-.lam::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:${GRECA_URI()} repeat-x;background-size:auto 12px;z-index:2}
+.lam::before,.lam::after{content:"";position:absolute;left:0;right:0;height:12px;background:${GRECA_URI()} repeat-x;background-size:auto 12px;z-index:2}.lam::before{top:0}.lam::after{bottom:0}.oscura::before,.oscura::after{display:none}
 .cab{position:absolute;left:56px;right:56px;top:30px;display:flex;align-items:flex-end;gap:18px}
 .cab .k{position:absolute;top:0;font:400 12px "Spline Sans Mono";letter-spacing:.16em;text-transform:uppercase;color:${COL.rojo}}
 .cab h1{font:800 31px/1.08 "Bricolage Grotesque";color:${COL.tinta};margin:20px 0 0;flex:1;letter-spacing:-.01em}

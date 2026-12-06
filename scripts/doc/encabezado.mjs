@@ -8,7 +8,7 @@ import { LOGO } from './kit.mjs';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..', '..');
 const fuentes = (n) => pathToFileURL(path.join(RAIZ, 'assets/fuentes/web', n)).href;
-const greca = (color) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='18' viewBox='0 0 72 18'%3E%3Cpath d='M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H30 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H66 V18 Z' fill='%23${color}'/%3E%3C/svg%3E")`;
+const greca = (color) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='18' viewBox='0 0 72 18'%3E%3Cpath d='M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H12 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H48 V18 Z' fill='%23${color}'/%3E%3Crect x='28' y='7' width='4' height='4' fill='%23${color}'/%3E%3Crect x='64' y='7' width='4' height='4' fill='%23${color}'/%3E%3C/svg%3E")`;
 const html = ({ kicker, titulo, sub }, grande) => `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:B;src:url(${fuentes('bricolage-grotesque-latin-standard-normal.woff2')});font-weight:200 800}
 @font-face{font-family:H;src:url(${fuentes('hanken-grotesk-latin-wght-normal.woff2')});font-weight:100 900}
@@ -16,7 +16,7 @@ const html = ({ kicker, titulo, sub }, grande) => `<!doctype html><meta charset=
 html,body{margin:0;width:1600px;height:400px;overflow:hidden}
 body{background:#7A0C1F;position:relative;font-family:H}
 .g{position:absolute;left:0;right:0;height:36px;background:${greca('C8102E')};background-size:144px 36px}
-.g.t{top:0}.g.b{bottom:0;transform:scaleY(-1)}
+.g.t{top:0}.g.b{bottom:0}
 .fondo{position:absolute;inset:36px 0;background:radial-gradient(circle at 85% 50%,rgba(200,16,46,.55),transparent 55%)}
 .c{position:absolute;left:${grande ? 300 : 96}px;right:${grande ? 300 : 96}px;top:36px;bottom:36px;display:flex;align-items:center;gap:${grande ? 36 : 44}px}
 .logo{width:${grande ? 120 : 132}px;height:${grande ? 120 : 132}px;flex:none;border-radius:26px;background:#C8102E;display:grid;place-items:center;box-shadow:0 0 0 6px #FBF6F3;overflow:hidden}

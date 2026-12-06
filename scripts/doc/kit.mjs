@@ -14,7 +14,13 @@ const b64 = (f) => fs.readFileSync(path.join(RAIZ, f)).toString('base64');
 export const COL = { rojo: '#C8102E', granate: '#7A0C1F', hueso: '#FBF6F3', tinta: '#38070F', gris: '#6E464B', rosa: '#F7ECE9', niebla: '#E5D3CF' };
 export const LOGO = (px = 38) => `<svg width="${px}" height="${px}" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg"><rect width="38" height="38" rx="9" fill="#C8102E"/><path d="M8 27 v-5 h5 v-5 h5 v-5 h12 v5 h-7 v5 h-5 v5 z" fill="#fff"/><circle cx="27.5" cy="14.5" r="1.8" fill="#C8102E"/></svg>`;
 export const GRECA_URI = (color = 'C8102E') => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='18' viewBox='0 0 72 18'%3E%3Cpath d='M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H12 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H48 V18 Z' fill='%23${color}'/%3E%3Crect x='28' y='7' width='4' height='4' fill='%23${color}'/%3E%3Crect x='64' y='7' width='4' height='4' fill='%23${color}'/%3E%3C/svg%3E")`;
-const GRECA_SVG = (ancho, alto, color = '#C8102E') => `<svg width="${ancho}" height="${alto}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="${alto * 4}" height="${alto}" patternUnits="userSpaceOnUse" viewBox="0 0 72 18"><path d="M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H12 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H48 V18 Z" fill="${color}"/><rect x="28" y="7" width="4" height="4" fill="${color}"/><rect x="64" y="7" width="4" height="4" fill="${color}"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
+// Greca en vector puro (trazos repetidos, sin <pattern> ni imagen de fondo): Chromium convierte los patrones en mosaicos
+// de baja resolución dentro del PDF y la cenefa se veía borrosa al imprimir. La figura es la misma del sitio.
+const GRECA_D = (() => { let d = ''; for (let i = 0; i < 140; i++) { const x = i * 72; d += `M${x} 18V12H${x + 6}V6H${x + 12}V0H${x + 24}V6H${x + 18}V12H${x + 12}V18ZM${x + 36} 18V12H${x + 42}V6H${x + 48}V0H${x + 60}V6H${x + 54}V12H${x + 48}V18ZM${x + 28} 7h4v4h-4ZM${x + 64} 7h4v4h-4Z`; } return d; })();
+export const GRECA_SVG = (ancho = '100%', alto = '100%', color = '#C8102E') => `<svg width="${ancho}" height="${alto}" viewBox="0 0 10080 18" preserveAspectRatio="xMinYMin slice" style="display:block" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="${GRECA_D}" fill="${color}"/></svg>`;
+/** Pone la greca vectorial dentro de cada <div class="greca"> (y "grecaR") vacío del HTML. */
+export const vectorizarGrecas = (html, { greca = '#C8102E', grecaR = '#C8102E' } = {}) =>
+  html.replace(/(<div class="(grecaR|greca)(?: [^"]*)?"[^>]*>)<\/div>/g, (_, abre, cls) => abre + GRECA_SVG('100%', '100%', cls === 'grecaR' ? grecaR : greca) + '</div>');
 export const FUENTES_CSS = `
 @font-face{font-family:"Bricolage Grotesque";font-weight:800;src:url(data:font/ttf;base64,${b64('assets/fuentes/BricolageGrotesque-ExtraBold.ttf')}) format("truetype")}
 @font-face{font-family:"Hanken Grotesk";font-weight:400;src:url(data:font/ttf;base64,${b64('assets/fuentes/HankenGrotesk-Regular.ttf')}) format("truetype")}
@@ -55,7 +61,7 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:400 10.4pt/1.56 "Hanken Grotesk",sans-serif;color:${COL.tinta}}
 h1{font:800 22pt/1.12 "Bricolage Grotesque",sans-serif;color:${COL.rojo};break-before:page;margin:0 0 4pt}
 h1 .num{display:table;font:400 8.5pt "Spline Sans Mono",monospace;letter-spacing:.16em;color:#fff;background:${COL.rojo};border-radius:99px;padding:2pt 9pt;margin-bottom:6pt;text-transform:uppercase}
-.greca{height:10pt;background:${GRECA_URI()} repeat-x;background-size:auto 10pt;margin:6pt 0 12pt}
+.greca{height:10pt;margin:6pt 0 12pt;overflow:hidden}
 h2{font:800 13.5pt/1.2 "Bricolage Grotesque",sans-serif;color:${COL.granate};margin:15pt 0 5pt;break-after:avoid}
 h3{font:700 11pt/1.25 "Hanken Grotesk",sans-serif;color:${COL.tinta};margin:11pt 0 4pt;break-after:avoid}
 p{margin:0 0 7pt;text-align:justify;hyphens:auto;orphans:3;widows:3}
@@ -82,7 +88,7 @@ figure img{max-width:100%;max-height:118mm;border:.5pt solid ${COL.niebla};borde
 .portada .marca{display:flex;align-items:center;gap:14pt;margin-top:10pt}
 .portada .marca b{font:800 76pt/1 "Bricolage Grotesque",sans-serif;color:${COL.rojo}}
 .portada .lema{font:800 17pt/1.2 "Bricolage Grotesque",sans-serif;color:${COL.granate};margin-top:6pt}
-.portada .titulo{font:800 25pt/1.15 "Bricolage Grotesque",sans-serif;color:${COL.tinta};margin-top:7mm}
+.portada .titulo{font:800 25pt/1.15 "Bricolage Grotesque",sans-serif;color:${COL.tinta};margin-top:7mm;text-align:left;hyphens:none}
 .foto-portada{margin:4mm 0 0;position:relative;height:56mm;border-radius:6pt;overflow:hidden}
 .foto-portada img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0;max-height:none}
 .foto-portada figcaption{position:absolute;right:6pt;bottom:6pt;background:rgba(56,7,15,.75);color:#fff;font:400 6.8pt "Spline Sans Mono",monospace;padding:2pt 6pt;border-radius:3pt}
@@ -145,11 +151,11 @@ export async function abrirNavegador() {
 }
 export async function cerrarNavegador() { if (navegador) { await navegador.close(); navegador = null; } }
 const plantillaCab = (titulo) => `<div style="width:100%;padding:0 18mm;font:7.5pt Arial,Helvetica,sans-serif;color:#7A0C1F"><div style="display:flex;align-items:center;gap:6px">${LOGO(15)}<b style="font-size:9.5pt;color:#C8102E">COATL</b><span>· ${esc(titulo)}</span><span style="margin-left:auto">versión ${VERSION.id.replace('v', '')} · ${esc(FECHA)}</span></div><div style="margin-top:3px;height:7px">${GRECA_SVG('100%', 7)}</div></div>`;
-const plantillaPie = `<div style="width:100%;padding:0 18mm;font:7pt Arial,Helvetica,sans-serif;color:#6E464B;display:flex"><span>${AUTORES.map(esc).join(' · ')}</span><span style="margin-left:auto">página <span class="pageNumber"></span> de <span class="totalPages"></span></span></div>`;
+const plantillaPie = `<div style="width:100%;padding:0 18mm;font:7pt Arial,Helvetica,sans-serif;color:#6E464B"><div style="margin-bottom:3px;height:7px">${GRECA_SVG('100%', 7)}</div><div style="display:flex"><span>${AUTORES.map(esc).join(' · ')}</span><span style="margin-left:auto">página <span class="pageNumber"></span> de <span class="totalPages"></span></span></div></div>`;
 
 async function imprimirPDF(html, salida, titulo) {
   const pag = await (await abrirNavegador()).newPage();
-  await pag.setContent(html, { waitUntil: 'load' });
+  await pag.setContent(vectorizarGrecas(html), { waitUntil: 'load' });
   await pag.evaluate(() => document.fonts.ready);
   await pag.pdf({ path: salida, format: 'Letter', printBackground: true, displayHeaderFooter: true, headerTemplate: plantillaCab(titulo), footerTemplate: plantillaPie,
     margin: { top: '25mm', bottom: '19mm', left: '18mm', right: '18mm' }, outline: true, tagged: true });

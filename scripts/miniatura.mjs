@@ -36,7 +36,7 @@ body{font-family:"Hanken Grotesk",sans-serif;background:${COL.rojo};position:rel
 <div class="pantalla"><img src="${captura}" alt="Simulador de COATL"></div>
 <div class="sello"><span class="n d">${REF.P}</span><span class="t">cafetería en<br>Coacalco</span></div>
 <div class="chip">Lo calculamos con datos del INEGI</div>
-<div class="greca" style="bottom:0;transform:scaleY(-1)"></div>
+<div class="greca" style="bottom:0"></div>
 </body></html>`;
 
 const tmp = path.join(RAIZ, '.cache', 'miniatura.html');

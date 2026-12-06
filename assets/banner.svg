@@ -1,10 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="COATL: ¿tu negocio sobrevive tres años en Coacalco? Probabilidad y rentabilidad con datos del INEGI">
   <defs>
     <!-- Greca escalonada (xicalcoliuhqui), la misma idea del borde del sitio -->
-    <pattern id="greca" width="48" height="24" patternUnits="userSpaceOnUse">
-      <rect width="48" height="24" fill="#5E0918"/>
-      <path d="M0 24V18H6V12H12V6H18V0H30V6H36V12H42V18H48V24Z" fill="#C8102E"/>
-      <path d="M14 24V18H20V12H28V18H34V24Z" fill="#FBF6F3"/>
+    <pattern id="greca" width="96" height="24" patternUnits="userSpaceOnUse" viewBox="0 0 72 18">
+      <rect width="72" height="18" fill="#5E0918"/>
+      <path d="M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H12 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H48 V18 Z" fill="#FBF6F3"/>
+      <rect x="28" y="7" width="4" height="4" fill="#FBF6F3"/>
+      <rect x="64" y="7" width="4" height="4" fill="#FBF6F3"/>
+    </pattern>
+    <pattern id="grecaB" y="296" width="96" height="24" patternUnits="userSpaceOnUse" viewBox="0 0 72 18">
+      <rect width="72" height="18" fill="#5E0918"/>
+      <path d="M0 18 V12 H6 V6 H12 V0 H24 V6 H18 V12 H12 V18 Z M36 18 V12 H42 V6 H48 V0 H60 V6 H54 V12 H48 V18 Z" fill="#FBF6F3"/>
+      <rect x="28" y="7" width="4" height="4" fill="#FBF6F3"/>
+      <rect x="64" y="7" width="4" height="4" fill="#FBF6F3"/>
     </pattern>
     <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#8E1023"/>
@@ -13,7 +20,7 @@
   </defs>
   <rect width="1280" height="320" fill="url(#fondo)"/>
   <rect y="0" width="1280" height="24" fill="url(#greca)"/>
-  <rect y="296" width="1280" height="24" fill="url(#greca)" transform="rotate(180 640 308)"/>
+  <rect y="296" width="1280" height="24" fill="url(#grecaB)"/>
   <rect y="24" width="1280" height="2" fill="#FBF6F3" opacity=".5"/>
   <rect y="294" width="1280" height="2" fill="#FBF6F3" opacity=".5"/>
   <g transform="translate(70 0)">
