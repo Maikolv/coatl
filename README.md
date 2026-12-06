@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icono/coatl-192.png" alt="Logotipo de COATL" width="120" height="120"></p>
+
 # COATL · Cálculo de Oportunidad y Análisis Territorial Local
 
 Simulador estadístico que estima la **probabilidad de que un negocio siga operando y sea rentable al tercer año** y su **rentabilidad esperada** en Coacalco de Berriozábal, Estado de México. Declara sus supuestos y su incertidumbre en lugar de prometer certeza.
@@ -125,7 +127,7 @@ Simulador estadístico que estima la **probabilidad de que un negocio siga opera
 - **Pestañas de apartados**: cada apartado que abres queda como pestaña dentro de COATL (cambiar y cerrar, como en un navegador).
 - Fotos reales de cada zona y de escenarios de Coacalco ([docs/RECURSOS.md](docs/RECURSOS.md)).
 - **Asistente de IA del repositorio**: `npm run asistente` (requiere `ANTHROPIC_API_KEY` o `ant auth login`).
-- **Acceso directo**: `iniciar.bat` levanta el sitio en `http://127.0.0.1:8000`; el ícono está en `assets/icono/coatl.ico`.
+- **Acceso directo con el logotipo**: en el teléfono, «Agregar a la pantalla de inicio» (Android) o «Agregar a inicio» (iPhone) usa el logotipo de COATL (manifiesto e íconos en `assets/icono/`, generados con `node scripts/iconos.mjs`). En Windows, `crear_acceso_directo.bat` pone en el Escritorio un acceso «COATL» con el logotipo que abre `iniciar.bat` (`http://127.0.0.1:8000`); la carpeta del repositorio también muestra el logotipo (`desktop.ini`).
 
 ## Cómo correr
 

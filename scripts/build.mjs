@@ -184,6 +184,7 @@ export function construir() {
   if (fs.existsSync(plantillas)) fs.cpSync(plantillas, path.join(raiz, 'dist', 'assets', 'plantillas'), { recursive: true });
   fs.mkdirSync(path.join(raiz, 'dist', 'assets', 'img'), { recursive: true });
   fs.copyFileSync(path.join(raiz, 'assets/img/palacio-coacalco.webp'), path.join(raiz, 'dist/assets/img/palacio-coacalco.webp'));   // foto del Palacio, ya no incrustada
+  fs.cpSync(path.join(raiz, 'assets', 'icono'), path.join(raiz, 'dist', 'assets', 'icono'), { recursive: true });   // logotipo para pestaña y accesos directos (scripts/iconos.mjs)
   fs.rmSync(path.join(raiz, 'dist', 'assets', 'js'), { recursive: true, force: true });
   fs.cpSync(path.join(raiz, 'assets', 'js'), path.join(raiz, 'dist', 'assets', 'js'), { recursive: true });   // JavaScript del sitio
   fs.cpSync(path.join(raiz, 'assets', 'fuentes', 'web'), path.join(raiz, 'dist', 'assets', 'fuentes', 'web'), { recursive: true });   // tipografías del sitio

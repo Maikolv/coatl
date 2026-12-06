@@ -1,0 +1,17 @@
+{
+  "name": "COATL · Cálculo de Oportunidad y Análisis Territorial Local",
+  "short_name": "COATL",
+  "description": "Probabilidad de supervivencia a 3 años y rentabilidad esperada de abrir un negocio en Coacalco de Berriozábal.",
+  "lang": "es-MX",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#FBF6F3",
+  "theme_color": "#7A0C1F",
+  "icons": [
+    { "src": "coatl-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "coatl-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "coatl-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "coatl.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
