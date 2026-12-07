@@ -41,6 +41,7 @@
 .barra-equilibrio{position:absolute;top:-8px;bottom:-8px;width:3px;background:#FBF6F3;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .capa-anotacion{left:12px;right:12px}
 .capa-anotacion span{position:absolute;bottom:3px;transform:translateX(-50%);font:600 .68rem var(--mono);color:#FBF6F3;white-space:nowrap}
+.capa-anotacion span.ancla-izq{transform:translateX(-4px)}.capa-anotacion span.ancla-der{transform:translateX(calc(-100% + 4px))}
 .demo-respuesta{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .demo-respuesta div{background:#fff;border:1px solid var(--niebla-2);border-radius:10px;padding:.5rem .6rem}
 .demo-respuesta dt{font-size:.7rem;color:#6E464B;font-weight:600}
@@ -103,6 +104,7 @@
 .superficie-cuerpo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem;align-items:start}
 .superficie-escena{perspective:1100px;padding:2rem 1rem 3rem;border-radius:12px;background:radial-gradient(110% 80% at 50% 0%,#4A0A17,#1A0307);overflow:hidden}
 .superficie-rejilla{display:flex;flex-direction:column;gap:3px;transform:rotateX(52deg) rotateZ(-38deg);transform-style:preserve-3d;transition:transform .35s;margin:0 auto;width:min(100%,360px)}
+@media (max-width:560px){.superficie-rejilla{width:min(70%,250px)}}
 .superficie-rejilla [role=row]{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;transform-style:preserve-3d}
 .celda25{aspect-ratio:1;border:none;border-radius:3px;cursor:pointer;background:var(--color);padding:0;
   transform:translateZ(calc(var(--k) * 34px));box-shadow:0 calc(var(--k) * 10px + 2px) 0 rgba(0,0,0,.45);transition:transform .2s}

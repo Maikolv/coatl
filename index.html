@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fuentes/web/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/web/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#7A0C1F">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; worker-src blob:; style-src 'self' 'sha256-HlVD8OGaKHezwgIX73UByKKXgEhWtH5Qk42BY9XPyHs='; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://server.arcgisonline.com https://cdnjs.cloudflare.com; connect-src 'self' https://coatl-ia.vercel.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; worker-src blob:; style-src 'self' 'sha256-pj/4qe8da4E2s5ZIYO/mhRutQnjlxsJATvaQluRTHOY='; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://server.arcgisonline.com https://cdnjs.cloudflare.com; connect-src 'self' https://coatl-ia.vercel.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="COATL · Simulador de oportunidad de negocios en Coacalco">
@@ -1229,7 +1229,7 @@ img{max-width:100%}
 .btn-widget:focus-visible,.btn:focus-visible{outline:3px solid var(--granate);outline-offset:2px}
 .btn-sec{background:transparent;color:var(--granate);border:2px solid var(--granate)}
 .btn-sec:hover{background:#FBF6F3}
-.tabla-desliza{overflow-x:auto;max-width:100%}
+.tabla-desliza,.tabla-envoltura{overflow-x:auto;max-width:100%;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)) left/2rem 100% no-repeat local,linear-gradient(270deg,#fff 30%,rgba(255,255,255,0)) right/2rem 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(122,12,31,.22),transparent) left/.8rem 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(122,12,31,.22),transparent) right/.8rem 100% no-repeat scroll}
 .tabla-comparar{width:100%;border-collapse:collapse;font-size:.82rem}
 .tabla-comparar th,.tabla-comparar td{padding:.4rem .5rem;border-bottom:1px solid var(--niebla-2);text-align:left;vertical-align:top}
 .tabla-comparar thead th{color:var(--granate);font-weight:700}
@@ -1240,7 +1240,7 @@ img{max-width:100%}
 #comparadorZonas tr.actual{background:#FFF0F2;font-weight:700}
 .nota-widget{font-size:.8rem;color:var(--gris-texto);overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-@media (max-width:1000px){.graficas-sim{grid-template-columns:1fr}}
+@media (max-width:1000px){.graficas-sim{grid-template-columns:minmax(0,1fr)}}
 @media print{
   .nav,.progreso,.hero-acciones,#forma,.acciones-widget,.toast,.confeti-capa,.mapa-cont{display:none!important}
   body{background:#fff}
@@ -1295,6 +1295,7 @@ img{max-width:100%}
 .barra-equilibrio{position:absolute;top:-8px;bottom:-8px;width:3px;background:#FBF6F3;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .capa-anotacion{left:12px;right:12px}
 .capa-anotacion span{position:absolute;bottom:3px;transform:translateX(-50%);font:600 .68rem var(--mono);color:#FBF6F3;white-space:nowrap}
+.capa-anotacion span.ancla-izq{transform:translateX(-4px)}.capa-anotacion span.ancla-der{transform:translateX(calc(-100% + 4px))}
 .demo-respuesta{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .demo-respuesta div{background:#fff;border:1px solid var(--niebla-2);border-radius:10px;padding:.5rem .6rem}
 .demo-respuesta dt{font-size:.7rem;color:#6E464B;font-weight:600}
@@ -1357,6 +1358,7 @@ img{max-width:100%}
 .superficie-cuerpo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem;align-items:start}
 .superficie-escena{perspective:1100px;padding:2rem 1rem 3rem;border-radius:12px;background:radial-gradient(110% 80% at 50% 0%,#4A0A17,#1A0307);overflow:hidden}
 .superficie-rejilla{display:flex;flex-direction:column;gap:3px;transform:rotateX(52deg) rotateZ(-38deg);transform-style:preserve-3d;transition:transform .35s;margin:0 auto;width:min(100%,360px)}
+@media (max-width:560px){.superficie-rejilla{width:min(70%,250px)}}
 .superficie-rejilla [role=row]{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;transform-style:preserve-3d}
 .celda25{aspect-ratio:1;border:none;border-radius:3px;cursor:pointer;background:var(--color);padding:0;
   transform:translateZ(calc(var(--k) * 34px));box-shadow:0 calc(var(--k) * 10px + 2px) 0 rgba(0,0,0,.45);transition:transform .2s}
@@ -2919,11 +2921,11 @@ body.sin-movimiento .legal-relleno::before{animation-play-state:paused!important
       <h3>Tablas de supervivencia y riesgos proporcionales</h3>
       <p>El <a href="https://www.inegi.org.mx/contenidos/programas/dn/2019/tabulados/Nal_Tot_CE2019.xlsx" target="_blank" rel="noopener">tabulado nacional del INEGI (1989–2019)</a> indica que de cada 100 negocios que nacen en México, alrededor de 31 mueren antes de cumplir un año y unos 36 llegan a los 5 años. La esperanza de vida al nacer es de 8.4 años. La curva personalizada eleva la supervivencia nacional a un exponente h (razón de riesgo) derivado de tu probabilidad.</p>
       <div class="formula" tabindex="0">S(t) = S₀(t)^h,&nbsp;&nbsp; h = ln P(éxito) / ln S₀(3)</div>
-      <table class="tabla-sup">
+      <div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla de supervivencia nacional (desplazable)"><table class="tabla-sup">
         <thead><tr><th>Año</th><th>1</th><th>2</th><th>3</th><th>5</th><th>7</th><th>10</th></tr></thead>
         <tbody><tr><td><strong>S₀(t) nacional</strong></td><td>0.691</td><td>0.481</td><td>0.426</td><td>0.357</td><td>0.311</td><td>0.263</td></tr></tbody>
         <caption class="nota-tabla">Fuente: INEGI, Demografía de los Negocios 1989–2019.</caption>
-      </table>
+      </table></div>
       <p class="uso">Conceptos: probabilidad de supervivencia, frecuencia relativa, esperanza de vida.</p>
     </article>
 
@@ -3199,6 +3201,6 @@ body.sin-movimiento .legal-relleno::before{animation-play-state:paused!important
 <template id="libLeaflet"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script></template>
 <template id="libChart"><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" referrerpolicy="no-referrer"></script></template>
 
-<script src="assets/js/coatl-60cb06a4e9.js" defer></script>
+<script src="assets/js/coatl-ad09286d01.js" defer></script>
 </body>
 </html>

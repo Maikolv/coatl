@@ -538,7 +538,7 @@ img{max-width:100%}
 .btn-widget:focus-visible,.btn:focus-visible{outline:3px solid var(--granate);outline-offset:2px}
 .btn-sec{background:transparent;color:var(--granate);border:2px solid var(--granate)}
 .btn-sec:hover{background:#FBF6F3}
-.tabla-desliza{overflow-x:auto;max-width:100%}
+.tabla-desliza,.tabla-envoltura{overflow-x:auto;max-width:100%;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)) left/2rem 100% no-repeat local,linear-gradient(270deg,#fff 30%,rgba(255,255,255,0)) right/2rem 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(122,12,31,.22),transparent) left/.8rem 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(122,12,31,.22),transparent) right/.8rem 100% no-repeat scroll}
 .tabla-comparar{width:100%;border-collapse:collapse;font-size:.82rem}
 .tabla-comparar th,.tabla-comparar td{padding:.4rem .5rem;border-bottom:1px solid var(--niebla-2);text-align:left;vertical-align:top}
 .tabla-comparar thead th{color:var(--granate);font-weight:700}
@@ -549,7 +549,7 @@ img{max-width:100%}
 #comparadorZonas tr.actual{background:#FFF0F2;font-weight:700}
 .nota-widget{font-size:.8rem;color:var(--gris-texto);overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-@media (max-width:1000px){.graficas-sim{grid-template-columns:1fr}}
+@media (max-width:1000px){.graficas-sim{grid-template-columns:minmax(0,1fr)}}
 @media print{
   .nav,.progreso,.hero-acciones,#forma,.acciones-widget,.toast,.confeti-capa,.mapa-cont{display:none!important}
   body{background:#fff}

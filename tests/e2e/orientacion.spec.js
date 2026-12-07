@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 
 const PAGINAS = ['inicio', 'contexto', 'denue', 'simulador', 'empresas', 'estrategia', 'metodologia', 'legal'];
-const ORIENTACIONES = { vertical: { width: 390, height: 844 }, horizontal: { width: 844, height: 390 }, 'horizontal pequeño': { width: 667, height: 375 } };
+const ORIENTACIONES = { 'vertical angosto': { width: 360, height: 800 }, vertical: { width: 390, height: 844 }, horizontal: { width: 844, height: 390 }, 'horizontal pequeño': { width: 667, height: 375 } };
 
 for (const [nombre, viewport] of Object.entries(ORIENTACIONES)) {
   test.describe(`teléfono ${nombre}`, () => {
@@ -24,10 +24,17 @@ for (const [nombre, viewport] of Object.entries(ORIENTACIONES)) {
             const b = el.getBoundingClientRect(); if (!b.width || !b.height) continue;
             if ((b.right > W + 1 || b.left < -1) && !enScroll(el)) fuera.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + [...el.classList].join('.')) + ` [${Math.round(b.left)}–${Math.round(b.right)}]`);
           }
-          return { desborde: document.documentElement.scrollWidth - W, fuera: [...new Set(fuera)].slice(0, 15) };
+          // Recortado: un contenedor que oculta contenido sin dejar desplazarlo (salvo lo solo para lectores de pantalla y los input file).
+          const recortado = [];
+          for (const el of document.querySelectorAll('main *')) {
+            const s = getComputedStyle(el); if (s.display === 'none' || el.closest('[hidden], .sr-only') || el.type === 'file') continue;
+            if (/(hidden|clip)/.test(s.overflowX) && el.clientWidth > 0 && el.scrollWidth - el.clientWidth > 2) recortado.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + [...el.classList].join('.')) + ` (+${el.scrollWidth - el.clientWidth}px)`);
+          }
+          return { desborde: document.documentElement.scrollWidth - W, fuera: [...new Set(fuera)].slice(0, 15), recortado: [...new Set(recortado)].slice(0, 15) };
         });
         expect(r.desborde, 'la página no debe desplazarse a lo ancho').toBeLessThanOrEqual(1);
         expect(r.fuera).toEqual([]);
+        expect(r.recortado, 'nada debe quedar cortado sin poder desplazarse').toEqual([]);
         await expect(page.locator('#asisAbrir')).toBeInViewport();
         await expect(page.locator(`section[data-pagina="${pag}"], #${pag}`).first()).toBeVisible();
       });

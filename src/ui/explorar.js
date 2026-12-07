@@ -31,7 +31,8 @@ function pintarDemo(){
     $("demoBarra").style.width=Math.min(100,mu/tope*100)+"%";
     const pe=isFinite(e.peDia)?Math.min(100,e.peDia/tope*100):100;
     $("demoBarraPE").style.left=pe+"%";
-    $("demoMarcaPE").style.left=pe+"%";
+    const marca=$("demoMarcaPE"); marca.style.left=pe+"%";
+    marca.classList.toggle("ancla-izq", pe<20); marca.classList.toggle("ancla-der", pe>80);   // la etiqueta no se sale de la escena
     $("demoBarra").classList.toggle("bajo-equilibrio", isFinite(e.peDia) && mu<e.peDia);
     $("demoAbrir").textContent="Abrir el simulador con "+mu+" clientes/día →";
   });
