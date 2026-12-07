@@ -22,6 +22,7 @@ Entregables:
 - Diagrama del proceso: https://drive.google.com/file/d/1T1LABV24t25chZKHkwPkuCsxY25iocwK/view
 - Logotipo: https://drive.google.com/file/d/1TLId9QKyjGLUNyIhvHrb-ag5ZguZz_80/view
 - Visuales de la feria (videos en bucle, tarjetas QR y guion interactivo): https://drive.google.com/drive/folders/1BLrE0d6mfFETPHIvAffyIwdeqXwqqTBJ
+- Videos en bucle de la feria (YouTube, no listados): recursos con QR https://youtu.be/6KkXIKpvFao · presentación https://youtu.be/x93rjW-6qHg
 - Código fuente e historial de versiones: https://github.com/Maikolv/coatl
 
 Los archivos de Drive se abren sin iniciar sesión y están en modo de solo lectura, para que nadie pueda modificarlos por error.
