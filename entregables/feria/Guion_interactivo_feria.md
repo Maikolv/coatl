@@ -1,6 +1,6 @@
 # COATL · Guion interactivo para la feria (prepa)
 
-Versión alternativa al guion de la presentación. Pensada para grupos de prepa que llegan al stand por turnos:
+Versión alternativa al guion de la presentación. Pensada para grupos de prepa que llegan por turnos a nuestro espacio:
 **ronda de 6 a 7 minutos**, que se repite con cada grupo. La terminal es la protagonista: los visitantes ven
 el modelo trabajar «por dentro».
 
