@@ -21,9 +21,10 @@ Entregables:
 - Subtítulos: https://drive.google.com/file/d/1VrE4RHjtgXVvAm9E49ybLqR9a0SruLa6/view
 - Diagrama del proceso: https://drive.google.com/file/d/1T1LABV24t25chZKHkwPkuCsxY25iocwK/view
 - Logotipo: https://drive.google.com/file/d/1TLId9QKyjGLUNyIhvHrb-ag5ZguZz_80/view
+- Visuales de la feria (tarjetas QR y videos en bucle): https://github.com/Maikolv/coatl/tree/main/entregables/feria
 - Código fuente e historial de versiones: https://github.com/Maikolv/coatl
 
-Puede abrir y editar los archivos de Drive sin iniciar sesión, por si desea dejarnos comentarios o correcciones directamente en ellos.
+Los archivos de Drive se abren sin iniciar sesión y están en modo de solo lectura, para que nadie pueda modificarlos por error.
 
 Quedamos atentos a sus comentarios.
 

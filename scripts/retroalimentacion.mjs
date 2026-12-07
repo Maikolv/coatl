@@ -55,7 +55,7 @@ const gs = `/**
  *   1. script.google.com → Proyecto nuevo → pega este archivo → Ejecutar «crearFormulario» → autoriza.
  *   2. Abre el enlace de edición que aparece en el registro → Personalizar tema → Encabezado → sube encabezado.png
  *      (en el mismo tema: color #C8102E, fondo #FBF6F3, fuente «Basic»).
- *   3. Comparte el enlace para responder solo en persona (QR impreso en el stand), nunca en el repositorio.
+ *   3. Comparte el enlace para responder solo en persona (QR mostrado en la feria), nunca en el repositorio.
  */
 function crearFormulario() {
   var f = FormApp.create('COATL · ¿Qué te pareció?');

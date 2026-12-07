@@ -74,7 +74,7 @@ export function laminas() {
   lam({ quien: 'm', kicker: 'La propuesta', titulo: '¿Qué probabilidad tiene mi negocio, aquí, con estos números?',
     cuerpo: `<div class="g2 a55"><div>${pasos([['Nombra tu negocio', 'Giro, zona y cifras propias: ' + D.VARIABLES.length + ' variables en cuatro pestañas.'], ['Ajusta las variables', 'O descríbelo con tus palabras y COATL llena el formulario.'], ['Lee el resultado', 'Probabilidad a 3 años, utilidad, riesgo y punto de equilibrio, en vivo.'], ['Mejóralo', 'Plan priorizado, diagnóstico y reporte en PDF o con QR.']])}
       <p class="dest">Gratis, sin registro y sin servidor: todo se calcula en el navegador.</p></div>${captura('docs/capturas/inicio.png', 0.62)}</div>`,
-    notas: `Miguel (45 s). Plantea la pregunta que nadie le responde al emprendedor: una cafetería no es una ferretería, y una avenida comercial no es una colonia habitacional. Recorre los cuatro pasos tal como aparecen en el simulador. Insiste en que es gratis y no pide registro: los datos del negocio no salen del teléfono. Si hay internet en el stand, abre el sitio en este momento.` });
+    notas: `Miguel (45 s). Plantea la pregunta que nadie le responde al emprendedor: una cafetería no es una ferretería, y una avenida comercial no es una colonia habitacional. Recorre los cuatro pasos tal como aparecen en el simulador. Insiste en que es gratis y no pide registro: los datos del negocio no salen del teléfono. Si hay internet en la feria, abre el sitio en este momento.` });
 
   lam({ quien: 'm', kicker: 'El territorio', titulo: 'Coacalco de Berriozábal en cifras',
     cuerpo: `<div class="g2 a42">${foto('plaza-coacalco', { clase: 'alta' })}<div class="tiles">
@@ -156,7 +156,7 @@ export function laminas() {
       <div class="tarjeta"><i>ISR</i><b>Estimación fiscal</b><span>RESICO: ${mxn(REF.fiscal.isrMes)} al mes en la referencia; utilidad después de ISR ${mxn(REF.fiscal.utilDespues)}. Orientativa: se confirma con un contador.</span></div>
       <div class="tarjeta"><i>QR</i><b>Reporte en el teléfono</b><span>PDF del negocio, del plan y completo. El QR abre el reporte: el resultado viaja en el enlace y no se sube a ningún servidor.</span></div></div>
       ${foto('la-btk', { clase: 'banda' })}`,
-    notas: `Alonso (40 s). Tres herramientas que el usuario se lleva. El diagnóstico tiene ${D.PUNTOS.length} puntos en cinco niveles y no cambia la probabilidad: es una lista de verificación. La estimación fiscal usa las tasas del RESICO y se aclara que no es asesoría. El reporte se abre en el teléfono con un QR y el teléfono recalcula todo con el mismo motor. En el stand, invita al público a escanear los códigos de la lámina de cierre.` });
+    notas: `Alonso (40 s). Tres herramientas que el usuario se lleva. El diagnóstico tiene ${D.PUNTOS.length} puntos en cinco niveles y no cambia la probabilidad: es una lista de verificación. La estimación fiscal usa las tasas del RESICO y se aclara que no es asesoría. El reporte se abre en el teléfono con un QR y el teléfono recalcula todo con el mismo motor. En la feria, invita al público a escanear los códigos de la lámina de cierre.` });
 
   lam({ quien: 'a', kicker: 'Software', titulo: 'Cómo sabemos que el programa hace lo que dice',
     cuerpo: `<div class="g2 a45"><div class="diagrama"><img src="${imagenURI('entregables/diagrama-proceso.png', { ancho: 1200 })}" alt="Diagrama del proceso"></div><div>

@@ -255,8 +255,8 @@ No se usó WebGL: CLAUDE.md lo rechaza. La profundidad se logra con SVG, 2.5D y 
 | 2 | Alta | Las voces del video aún son sintéticas. | Grabar las 19 escenas según `docs/GUION_VOCES.md` y regenerar el video. |
 | 3 | Media | El video (≈ 44 MB, 5 min) se publica en GitHub Pages; pesa mucho más que todo el sitio y se acerca al aviso de 50 MB de GitHub. | Si se pasa de 50 MB, alojarlo en YouTube o en un lanzamiento de GitHub y enlazarlo. |
 | 4 | Media | Los DOCX heredados (`COATL_Documento_Tecnico.docx`, `COATL_Reporte.docx`) y el pitch PPTX ya no se regeneran y no tienen el historial. | Decidir si se retiran o si se regeneran desde los mismos bloques (exportador a DOCX). |
-| 5 | Media | El QR depende de que el sitio esté publicado en `maikolv.github.io`; en local apunta al sitio público. | Documentarlo en el stand; si cambia el dominio, actualizar `URL_PUBLICA` en `src/ui/reporte.js`. |
-| 6 | Media | Los negocios guardados viven en `localStorage`: en equipos compartidos (stand) quedan visibles para el siguiente visitante. | Agregar un «modo stand» que borre los negocios al cerrar la pestaña. |
+| 5 | Media | El QR depende de que el sitio esté publicado en `maikolv.github.io`; en local apunta al sitio público. | Documentarlo para la feria; si cambia el dominio, actualizar `URL_PUBLICA` en `src/ui/reporte.js`. |
+| 6 | Media | Los negocios guardados viven en `localStorage`: en equipos compartidos (la laptop de la feria) quedan visibles para el siguiente visitante. | Agregar un «modo feria» que borre los negocios al cerrar la pestaña. |
 | 7 | Baja | Hay pruebas de navegador sensibles al tiempo (recálculo en vivo, contador animado) que fallaron de forma intermitente en CI. | Exponer un indicador «cálculo listo» en el DOM y esperar a él en todas las pruebas. |
 | 8 | Baja | El índice con números de página necesita `uv` + PyMuPDF. | Calcular las páginas en el navegador (CSS Paged Media) cuando Chromium lo soporte. |
 | 9 | Media | La primera carga en frío tarda ≈ 5 s hasta mostrar el resultado (≈ 2 s en cargas siguientes); las tipografías y bibliotecas externas bloquean el inicio. | Servir las tipografías desde el propio sitio con `font-display: swap`, diferir Leaflet y Chart.js hasta que su apartado se abra y mostrar el resultado del escenario de referencia precalculado. |
@@ -320,7 +320,7 @@ No se usó WebGL: CLAUDE.md lo rechaza. La profundidad se logra con SVG, 2.5D y 
 | 1 | Con P de 65 % o más el sitio decía «Escenario sólido» y lanzaba confeti aunque el VPN fuera negativo (caso real: 69.9 % con VPN de −$784,304) | **Atendido.** El letrero cambia a «Sobrevive, pero no recupera la inversión», sin confeti, y la leyenda lo explica. Prueba e2e. |
 | 2 | Cuatro β sin datos | **En curso.** Encuesta creada (docs/ENCUESTA.md); falta el trabajo de campo. |
 | 3 | La encuesta llevaba el enlace del sitio | **Atendido.** Sin enlaces; el proyecto se describe en texto y se avisa que COATL nunca pide contraseñas, datos bancarios ni pagos. |
-| 4 | Costos del stand sin cotizar | **Atendido.** Cotización por partida con referencias de mercado. |
+| 4 | Material impreso para la feria | **Atendido.** La feria va en digital: tarjetas QR en pantalla y videos en bucle (`scripts/visuales_feria.mjs`). |
 | 5 | Video con la referencia de v12 | **Pendiente:** espera las voces del equipo. |
 
 ## 18. v18 — rendimiento, accesibilidad y video
@@ -332,6 +332,15 @@ No se usó WebGL: CLAUDE.md lo rechaza. La profundidad se logra con SVG, 2.5D y 
 | 3 | HTML de 597 KB con el JS (318 KB) y una foto en base64 dentro | JS externo con `defer` y foto como archivo: 220 KB |
 | 4 | Nueve fotos del carrusel se descargaban al abrir | Diferidas salvo la primera de Inicio |
 | 5 | La CSP permitía scripts en línea | Retirado `'unsafe-inline'` de `script-src` |
-| 6 | Dos grabaciones del video (escenas 15 y 17) afirman cosas que ya no son ciertas | Siguen con voz sintética; regrabar con `docs/GUION_VOCES.md` |
+| 6 | Dos grabaciones del video (escenas 15 y 17) afirman cosas que ya no son ciertas | Regrabadas por Miguel con el guion vigente |
 | 7 | `video_presentacion.mjs` fallaba al copiar la carpeta de fuentes `web/` | Corregido |
 | 8 | DENUE: ¿falta integrar la API oficial? | No: la descarga masiva semanal ya es la fuente oficial; la API solo validaría lo mismo |
+
+## 19. Cierre — feria en digital (6 de diciembre de 2026)
+
+| # | Hallazgo | Estado |
+|---|---|---|
+| 1 | La carpeta de Drive y todos sus archivos estaban como «Cualquier usuario con el vínculo: Editor»: cualquiera podía modificar o borrar los entregables | Corregido: Lector en la carpeta y en cada archivo (verificado archivo por archivo) |
+| 2 | El mensaje de entrega invitaba a editar los archivos de Drive | Corregido: ahora dice que están en solo lectura |
+| 3 | La feria pasa a ser 100 % digital y el material impreso ya no aplica | Retirado de documentos, historial, scripts y Drive |
+| 4 | Faltaba cómo llevar los recursos a la feria sin imprimir | Tarjetas QR y videos en bucle con `scripts/visuales_feria.mjs`; cada QR se decodificó y su enlace abre sin iniciar sesión |
